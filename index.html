@@ -52,7 +52,7 @@ html,body{background:#e6dfd0;color:var(--ink);font-family:'Cormorant Garamond',s
 .sec{text-align:center;padding:46px 26px}
 .sec+.sec{border-top:1px solid #efe8da}
 .divider{margin:10px auto 18px;width:190px;display:flex;align-items:center;gap:8px;color:var(--gold);font-size:11px;letter-spacing:6px}.divider:before,.divider:after{content:"";flex:1;height:7px;background:radial-gradient(circle,#b0905c 1.6px,transparent 2px) right center/7px 7px no-repeat,linear-gradient(90deg,transparent,#c2ab80) left center/calc(100% - 9px) 1px no-repeat}.divider:after{transform:scaleX(-1)}
-h3.script{font-size:36px;color:#3a2f1f;line-height:1.1}
+h3.script{font-size:40px;font-weight:500;letter-spacing:.02em;line-height:1.25;color:#3a2f1f}
 .msg{font-size:18px;font-style:italic;line-height:1.6;color:#4a3f30}
 .scratch{position:relative;width:250px;height:230px;margin:10px auto;transform:scale(.88);transform-origin:top center;margin-bottom:-18px;filter:drop-shadow(0 8px 16px rgba(60,70,40,.25));-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .scratch .under,.scratch canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -152,8 +152,7 @@ form input,form select{box-shadow:inset 0 2px 4px rgba(60,45,20,.07)}
 .tl .tl-event b{font-weight:600;font-size:15px}
 .tl .tl-walima{background:linear-gradient(180deg,#fffdf6,#f6eccf 55%,#f3e6c2);border:1.5px solid #c9ad7e;border-radius:14px;padding:14px 16px 16px;box-shadow:0 8px 18px rgba(120,90,40,.14),inset 0 1px 0 #fff8;margin-bottom:0}
 .tl .tl-walima:before{top:22px;width:12px;height:12px;left:-28.5px;background:radial-gradient(circle at 35% 30%,#f3dfa8 0,#b0905c 55%,#7a5a28 100%);box-shadow:0 0 0 3px #faf7f0,0 0 0 5px #c9ad7e,0 2px 8px 3px rgba(176,144,92,.28)}
-.tl .tl-walima b{display:block;font-size:24px;font-weight:700;letter-spacing:.4px;color:#3a2f1f}
-.tl .tl-walima .invite{font-family:'Playfair Display',serif;font-weight:700;font-size:14px;color:#6a5428;letter-spacing:.3px;margin:4px 0 8px}
+.tl .tl-walima b{display:block;font-size:20px;font-weight:700;letter-spacing:.2px;color:#3a2f1f;margin-bottom:6px}
 .tl .tl-walima p{font-size:15px;color:#4a3f30;font-weight:500}
 
 .reveal-btn{display:block;width:max-content;margin:12px auto 0;background:transparent;color:var(--dg);border:1px solid #c9ad7e;border-radius:30px;padding:8px 16px;font:600 11px 'Playfair Display';letter-spacing:1.5px;cursor:pointer}
@@ -281,7 +280,10 @@ form input,form select{box-shadow:inset 0 2px 4px rgba(60,45,20,.07)}
 <section class="sec"><h3 class="script fade">Scratch to Reveal</h3><div class="divider">♥</div>
  <div class="scratch"><div class="under heartshape"><small>Save the date</small><b>December 12, 2026</b><small>Saturday · Walima</small></div><canvas id="sc" class="heartshape" width="500" height="460"></canvas><svg class="rim" viewBox="0 0 250 230"><path d="M125 225 C 30 160 0 110 0 65 C 0 25 30 0 65 0 C 95 0 115 18 125 40 C 135 18 155 0 185 0 C 220 0 250 25 250 65 C 250 110 220 160 125 225 Z" fill="none" stroke="url(#goldg)" stroke-width="7" stroke-linejoin="round"/><path d="M125 218 C 36 156 7 108 7 65 C 7 29 33 7 65 7 C 93 7 112 24 125 48 C 138 24 157 7 185 7 C 217 7 243 29 243 65 C 243 108 214 156 125 218 Z" fill="none" stroke="#fff6dc" stroke-opacity=".7" stroke-width="1"/></svg><svg class="swipe" id="swipe" viewBox="0 0 24 24" fill="#fffaf0" stroke="#33402a" stroke-width="1.1"><path d="M9 11V4.5a1.5 1.5 0 013 0V10l5.2 1.1a2 2 0 011.6 2.2l-.6 5.2A3 3 0 0115.2 21H11a3 3 0 01-2.4-1.2L5.3 15.5a1.4 1.4 0 012-2L9 15z"/></svg></div><p class="hint" id="schint">Rub the heart, or tap the button, to see the date</p>
  <button type="button" class="reveal-btn" id="revealbtn">Tap to reveal</button>
- <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Walima+%C2%B7+Tehseen+%26+Mahrukh&dates=20261212/20261213&details=Walima%20at%20Majesty%20Marquee%20%28Royal%20Hall%29%2C%20Marquee%20Complex%20Road%2C%20Islamabad%20Expressway%2C%20Islamabad.%201%3A00%20PM%20to%204%3A00%20PM" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>SAVE THE DATE</a><p class="hint">Tap to add it to your calendar</p></section>
+ <!-- Temporarily hidden: Save the Date button and calendar hint. Markup kept so it can be shown again. -->
+ <div id="save-the-date" hidden>
+  <a class="btn" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Walima+%C2%B7+Tehseen+%26+Mahrukh&dates=20261212/20261213&details=Walima%20at%20Majesty%20Marquee%20%28Royal%20Hall%29%2C%20Marquee%20Complex%20Road%2C%20Islamabad%20Expressway%2C%20Islamabad.%201%3A00%20PM%20to%204%3A00%20PM" target="_blank"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>SAVE THE DATE</a><p class="hint">Tap to add it to your calendar</p>
+ </div></section>
 
 <section class="sec"><h3 class="script fade">Counting Down to Forever</h3><div class="divider">♥</div>
  <div class="cd"><div><b id="d">0</b><span>DAYS</span></div><div><b id="h">0</b><span>HOURS</span></div><div><b id="m">0</b><span>MINUTES</span></div><div><b id="s">0</b><span>SECONDS</span></div></div></section>
@@ -290,7 +292,7 @@ form input,form select{box-shadow:inset 0 2px 4px rgba(60,45,20,.07)}
  <div class="tl fade">
   <div class="tl-event"><b>Nikkah</b><p>Tuesday, Dec 8, 2026</p></div>
   <div class="tl-event"><b>Barat</b><p>Friday, Dec 11, 2026</p></div>
-  <div class="tl-walima"><b>Walima</b><p class="invite">You are cordially invited</p><p>Saturday, Dec 12, 2026<br>1:00 PM to 4:00 PM<br>Majesty Marquee (Royal Hall)</p></div>
+  <div class="tl-walima"><b>Walima</b><p>Saturday, Dec 12, 2026<br>1:00 PM to 4:00 PM</p></div>
  </div></section>
 
 <section class="sec"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><h3 class="script fade">Venue</h3><div class="divider">♥</div>
@@ -299,7 +301,7 @@ form input,form select{box-shadow:inset 0 2px 4px rgba(60,45,20,.07)}
   <p>Marquee Complex Road,<br>Islamabad Expressway, Islamabad</p>
   <p style="margin-top:12px">Saturday, 12 December 2026<br>1:00 PM to 4:00 PM</p>
  </div>
- <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Majesty%20Marquee%20Islamabad%20Expressway" target="_blank" rel="noopener">VIEW MAP</a></section>
+ <a class="btn" href="https://www.google.com/maps/place/Majesty+Marquee/@33.6447375,73.1051624,17z/data=!3m1!4b1!4m6!3m5!1s0x38dfead8c897c521:0x2f7e2d0da6ca98ba!8m2!3d33.6447375!4d73.1051624!16s%2Fg%2F11cs9mf5x1" target="_blank" rel="noopener">VIEW MAP</a></section>
 
 
 
@@ -335,6 +337,24 @@ const heart=new Path2D('M125 225 C 30 160 0 110 0 65 C 0 25 30 0 65 0 C 95 0 115
 function check(){const d=x.getImageData(0,0,W,H).data;let k=0,t=0;for(let y=0;y<H;y+=8){for(let px=0;px<W;px+=8){if(!x.isPointInPath(heart,px/2,y/2))continue;t++;if(d[(y*W+px)*4+3]===0)k++}}if(t&&k/t>.16)revealDate()}
 c.addEventListener('pointerdown',e=>{const now=Date.now();if(now-lastTap<320){revealDate();return}lastTap=now;down=true;sp(e)});addEventListener('pointerup',()=>{down=false;if(!done)check()});c.addEventListener('pointermove',e=>down&&sp(e));c.addEventListener('touchmove',e=>{e.preventDefault();if(e.touches)sp(e)},{passive:false});
 const revealbtn=document.getElementById('revealbtn');if(revealbtn)revealbtn.addEventListener('click',e=>{e.preventDefault();revealDate()});
+function autoScratch(){
+  if(done)return;
+  const sw=document.getElementById('swipe');if(sw)sw.style.opacity=0;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches){revealDate();return}
+  const t0=performance.now(),dur=1600;
+  x.globalCompositeOperation='destination-out';
+  (function frame(now){
+    if(done)return;
+    const p=Math.min(1,(now-t0)/dur),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
+    const cx=250,cy=200,ang=e*Math.PI*5,rr=30+e*110;
+    x.beginPath();x.arc(cx+Math.cos(ang)*rr*.75,cy+Math.sin(ang)*rr*.55,55+e*50,0,7);x.fill();
+    x.beginPath();x.arc(cx,cy,16+e*210,0,7);x.fill();
+    if(p<1)requestAnimationFrame(frame);else revealDate();
+  })(t0);
+}
+{const sec=document.querySelector('.scratch')&&document.querySelector('.scratch').closest('section');
+ if(sec){const ioS=new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){o.disconnect();autoScratch()}},{threshold:.4,rootMargin:'0px 0px -10% 0px'});ioS.observe(sec)}}
+
 function celebrate(){if(window.confetti&&window.confetti.create){const cc=window.confetti.create(document.getElementById('conf'),{resize:true});const o={colors:['#33402a','#b0905c','#8e9a63','#e8d7b0','#f3dfa8'],ticks:320,gravity:.8,scalar:1.1};cc({...o,particleCount:90,spread:80,startVelocity:38,origin:{x:.5,y:.55}});setTimeout(()=>cc({...o,particleCount:60,angle:60,spread:60,origin:{x:0,y:.7}}),250);setTimeout(()=>cc({...o,particleCount:60,angle:120,spread:60,origin:{x:1,y:.7}}),400);return}const cv=document.getElementById('conf'),k=cv.getContext('2d');cv.width=innerWidth;cv.height=innerHeight;let p=[...Array(160)].map(()=>({x:Math.random()*cv.width,y:-Math.random()*cv.height,s:2+Math.random()*4,v:1+Math.random()*2.2,c:['#33402a','#b0905c','#8e9a63','#e8d7b0'][Math.random()*4|0]}));let f=0;(function a(){k.clearRect(0,0,cv.width,cv.height);p.forEach(o=>{o.y+=o.v;o.x+=Math.sin((o.y+f)/30)*.8;k.fillStyle=o.c;k.beginPath();k.arc(o.x,o.y,o.s,0,7);k.fill()});if(++f<380)requestAnimationFrame(a);else k.clearRect(0,0,cv.width,cv.height)})()}
 const T=new Date('2026-12-12T19:00:00+05:00');function setv(el,v){v=String(v);if(el.textContent!==v){el.textContent=v;el.classList.remove('flip');void el.offsetWidth;el.classList.add('flip')}}
 function tick(){let s=Math.max(0,(T-Date.now())/1e3|0);setv(d,s/86400|0);setv(h,String((s%86400)/3600|0).padStart(2,'0'));setv(m,String((s%3600)/60|0).padStart(2,'0'));setv(document.getElementById('s'),String(s%60).padStart(2,'0'))}tick();setInterval(tick,1000);
