@@ -60,6 +60,7 @@ html,body{background:#e6dfd0;color:var(--ink);font-family:'Cormorant Garamond',s
 .sec+.sec{border-top:1px solid #efe8da}
 .divider{margin:10px auto 18px;width:190px;display:flex;align-items:center;gap:8px;color:var(--gold);font-size:11px;letter-spacing:6px}.divider:before,.divider:after{content:"";flex:1;height:7px;background:radial-gradient(circle,#b0905c 1.6px,transparent 2px) right center/7px 7px no-repeat,linear-gradient(90deg,transparent,#c2ab80) left center/calc(100% - 9px) 1px no-repeat}.divider:after{transform:scaleX(-1)}
 h3.script{font-family:'Playfair Display',serif;font-size:32px;font-weight:600;letter-spacing:.02em;line-height:1.3;color:#3a2f1f}
+h3.script.love{font-family:'Pinyon Script',cursive;font-size:40px;font-weight:400;letter-spacing:.02em;line-height:1.25;color:#3a2f1f}
 .msg{font-size:18px;font-style:italic;line-height:1.6;color:#4a3f30}
 .scratch{position:relative;width:250px;height:230px;margin:10px auto;transform:scale(.88);transform-origin:top center;margin-bottom:-18px;filter:drop-shadow(0 8px 16px rgba(60,70,40,.25));-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .scratch .under,.scratch canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -78,7 +79,13 @@ h3.script{font-family:'Playfair Display',serif;font-size:32px;font-weight:600;le
 .ico{width:40px;height:40px;padding:9px;margin:0 auto 6px;color:var(--g);border:1px solid #d6cbb3;border-radius:50%;background:radial-gradient(#fff,#f5f0e4);box-shadow:0 2px 6px rgba(80,70,40,.08)}
 .sub2{font-family:'Playfair Display';font-weight:600;font-size:15px;margin-top:18px}
 .sec p{font-size:16px;color:#5a5042}
-form{max-width:320px;margin:auto;text-align:left}form label{font-size:14px;font-weight:600;display:block;margin-top:14px;color:#4a4032}form input,form select,form textarea{width:100%;margin-top:6px;min-height:46px;padding:10px 12px;border:1px solid #d9d0be;border-radius:10px;font:16px 'Cormorant Garamond';background:#fff;outline:none}form input:focus,form textarea:focus,form select:focus{border-color:var(--g)}
+form{max-width:100%;width:100%;margin:auto;text-align:left}form label{font-size:14px;font-weight:600;display:block;margin-top:16px;color:#4a4032}form label:first-child{margin-top:0}
+form input,form select,form textarea{width:100%;margin-top:6px;min-height:46px;padding:10px 12px;border:1px solid #d9d0be;border-radius:10px;font-size:16px;font-family:'Cormorant Garamond',serif;line-height:1.3;color:var(--ink);background:#fff;outline:none;-webkit-appearance:none;appearance:none}
+form select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%235e5546' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;padding-right:36px}
+form input:focus,form textarea:focus,form select:focus{border-color:var(--g)}
+#rsvp .btn{width:100%;justify-content:center}
+.rsvp-ok{text-align:center;background:#f1eee3;border:1px solid #d9d0be;border-radius:14px;padding:22px 16px}
+.rsvp-error{margin-top:14px;padding:12px 14px;border-radius:10px;background:#f8ece8;border:1px solid #e0c4b8;color:#6a3a2a;font-size:15px;text-align:center}
 #conf{position:fixed;inset:0;pointer-events:none;z-index:40}
 #mute{position:fixed;top:max(12px,env(safe-area-inset-top));right:12px;z-index:45;background:var(--dg);color:#fff;border:2px solid #fff;height:46px;padding:0 14px 0 12px;border-radius:24px;display:flex;align-items:center;gap:6px;font:600 11px 'Playfair Display';letter-spacing:1px;box-shadow:0 4px 12px #0004}#mute[hidden]{display:none}#mute svg{width:18px;height:18px}
 
@@ -168,8 +175,7 @@ form input,form select{box-shadow:inset 0 2px 4px rgba(60,45,20,.07)}
 .venue-map{position:relative;margin:20px auto 0;width:100%;max-width:100%;height:220px;border-radius:16px;overflow:hidden;border:1px solid #e6dcc8;box-shadow:0 6px 18px rgba(60,50,30,.12);background:#e9e4d8;contain:strict}
 .venue-map iframe{display:block;width:100%;height:220px;border:0;pointer-events:none;background:#e9e4d8}
 .venue-map-hit{position:absolute;inset:0;z-index:1}
-.map-open{margin-top:10px;font-size:14px;color:#5e5546}
-.map-open a{color:#5e5546;text-decoration:none;border-bottom:1px solid #c2ab80}
+.venue-map+.btn{width:100%;justify-content:center;margin-top:16px}
 
 #petals{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30}
 @media (prefers-reduced-motion:reduce){.hero:before,.photo svg,.garden .jets path,.garden .rip ellipse,.hero .amp,.divider{animation:none}.fade,.fade.in{opacity:1;transform:none;transition:none;will-change:auto}}
@@ -308,10 +314,9 @@ form input,form select{box-shadow:inset 0 2px 4px rgba(60,45,20,.07)}
  <div class="venue-lines fade">
   <p class="msg" style="font-size:20px;margin-bottom:8px">Majesty Marquee (Royal Hall)</p>
   <p>Marquee Complex Road,<br>Islamabad Expressway, Islamabad</p>
-  <p style="margin-top:12px">Saturday, 12 December 2026<br>1:00 PM to 4:00 PM</p>
  </div>
  <div class="venue-map"><iframe title="Majesty Marquee, Islamabad" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3319.5!2d73.1051624!3d33.6447375!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x38dfead8c897c521%3A0x2f7e2d0da6ca98ba!2sMajesty%20Marquee!5e0!3m2!1sen!2s" width="100%" height="220" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen=""></iframe><a class="venue-map-hit" href="https://www.google.com/maps/place/Majesty+Marquee/@33.6447375,73.1051624,17z/data=!3m1!4b1!4m6!3m5!1s0x38dfead8c897c521:0x2f7e2d0da6ca98ba!8m2!3d33.6447375!4d73.1051624!16s%2Fg%2F11cs9mf5x1" target="_blank" rel="noopener" aria-label="Open Majesty Marquee in Google Maps"></a></div>
- <p class="map-open fade"><a href="https://www.google.com/maps/place/Majesty+Marquee/@33.6447375,73.1051624,17z/data=!3m1!4b1!4m6!3m5!1s0x38dfead8c897c521:0x2f7e2d0da6ca98ba!8m2!3d33.6447375!4d73.1051624!16s%2Fg%2F11cs9mf5x1" target="_blank" rel="noopener">Open in Google Maps</a></p></section>
+ <a class="btn" href="https://www.google.com/maps/place/Majesty+Marquee/@33.6447375,73.1051624,17z/data=!3m1!4b1!4m6!3m5!1s0x38dfead8c897c521:0x2f7e2d0da6ca98ba!8m2!3d33.6447375!4d73.1051624!16s%2Fg%2F11cs9mf5x1" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.5-7-12a7 7 0 0114 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>OPEN IN GOOGLE MAPS</a></section>
 
 
 
@@ -319,8 +324,14 @@ form input,form select{box-shadow:inset 0 2px 4px rgba(60,45,20,.07)}
  <p class="msg" style="font-size:19px">Your love, blessings and presence are the greatest gift we could wish for.</p></section>
 
 <section class="sec"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><h3 class="script fade">RSVP</h3><div class="divider">♥</div>
- <form id="rsvp"><label>Your Name<input name="name" required placeholder="Type your full name"></label><label>Contact number (optional)<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03XX XXXXXXX"></label><label>Will you be attending?<select name="attending"><option>Yes, I will be there</option><option>Sorry, can't make it</option></select></label><label>Number of people<select name="people" required><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label><button class="btn" style="width:100%;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>SEND RSVP</button></form></section>
-<section class="sec"><h3 class="script fade">With Love</h3><div class="divider">♥</div>
+ <form id="rsvp" novalidate>
+  <label for="rsvp-name">Your Name<input id="rsvp-name" name="name" autocomplete="name" required maxlength="80" placeholder="Type your full name"></label>
+  <label for="rsvp-phone">Contact number (optional)<input id="rsvp-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="03XX XXXXXXX"></label>
+  <label for="rsvp-attending">Will you be attending?<select id="rsvp-attending" name="attending" required><option value="" disabled selected>Please select</option><option>Yes, I will be there</option><option>Sorry, can't make it</option></select></label>
+  <label for="rsvp-people">Number of people<select id="rsvp-people" name="people" required><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+  <button type="submit" class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg><span>SEND RSVP</span></button>
+ </form></section>
+<section class="sec"><h3 class="script fade love">With Love</h3><div class="divider">♥</div>
  <p class="script" style="font-size:32px;padding-bottom:40px">Tehseen &amp; Mahrukh</p></section>
 </div>
 <script src="vendor/confetti.browser.min.js" defer></script><script src="vendor/vanilla-tilt.min.js" defer></script>
@@ -408,10 +419,16 @@ var petalsOn=false;function startPetals(){if(petalsOn||matchMedia('(prefers-redu
  loop()}).catch(()=>{});
  if('requestIdleCallback' in window)requestIdleCallback(boot,{timeout:800});else setTimeout(boot,300)}
 const RSVP_ENDPOINT='';
-document.getElementById('rsvp').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button');
- const phone=(f.phone?f.phone.value:(f.email?f.email.value:'')).trim(); const data={name:f.name.value.trim(),email:phone,phone:phone,attending:f.attending.value,people:Math.max(1,parseInt(f.people.value)||1),timestamp:new Date().toISOString()};
- b.disabled=true;b.textContent='SENDING…';
+document.getElementById('rsvp').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,b=f.querySelector('button[type=submit],button');
+ const errBox=()=>{let el=f.querySelector('.rsvp-error');if(!el){el=document.createElement('p');el.className='rsvp-error';el.setAttribute('role','alert');f.appendChild(el)}return el};
+ const phone=(f.phone?f.phone.value:(f.email?f.email.value:'')).trim();
+ const data={name:f.name.value.trim(),email:phone,phone:phone,attending:f.attending.value,people:Math.max(1,parseInt(f.people.value)||1),timestamp:new Date().toISOString()};
+ if(!data.name){f.name.focus();errBox().textContent='Please enter your name.';return}
+ if(!f.attending.value){f.attending.focus();errBox().textContent='Please tell us if you will be attending.';return}
+ const prev=b.innerHTML;b.disabled=true;const lab=b.querySelector('span');if(lab)lab.textContent='SENDING…';else b.textContent='SENDING…';
+ const existingErr=f.querySelector('.rsvp-error');if(existingErr)existingErr.remove();
  try{if(RSVP_ENDPOINT){const r=await fetch(RSVP_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(!r.ok)throw 0}
-  f.innerHTML='<div style="text-align:center;background:#f1eee3;border:1px solid #d9d0be;border-radius:14px;padding:22px 16px"><div style="font-size:34px;color:#5f6b3f">✓</div><p class=msg style="margin-top:6px">Thank you, '+data.name.replace(/[<>&]/g,'')+'! ♥</p><p>Your RSVP for '+data.people+' '+(data.people>1?'people':'person')+' has been received. We can\'t wait to celebrate with you.</p></div>'}
- catch(_){b.disabled=false;b.textContent='SEND RSVP';alert('Could not send, please try again.')}});
+  const who=data.name.replace(/[<>&]/g,'');
+  f.innerHTML='<div class="rsvp-ok" role="status"><div style="font-size:34px;color:#5f6b3f">✓</div><p class="msg" style="margin-top:6px">Thank you, '+who+'! ♥</p><p>Your RSVP for '+data.people+' '+(data.people>1?'people':'person')+' has been received. We can\'t wait to celebrate with you.</p></div>'}
+ catch(_){b.disabled=false;b.innerHTML=prev;errBox().textContent='Could not send, please try again.'}});
 </script></body></html>
