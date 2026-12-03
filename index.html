@@ -49,7 +49,8 @@ html,body{background:#e6dfd0;color:var(--ink);font-family:'Cormorant Garamond',s
 .garden{position:absolute;bottom:0;left:0;width:100%;height:auto;z-index:1}
 .fade{opacity:0;transform:translateY(22px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1)}.fade.in{opacity:1;transform:none}
 /* ===== SECTIONS ===== */
-.sec{text-align:center;padding:46px 26px}
+.sec{text-align:center;padding:46px 26px;background:transparent}
+/* Page and section backgrounds are constant: no scroll-linked colour, class toggles, or attachment tricks */
 .sec+.sec{border-top:1px solid #efe8da}
 .divider{margin:10px auto 18px;width:190px;display:flex;align-items:center;gap:8px;color:var(--gold);font-size:11px;letter-spacing:6px}.divider:before,.divider:after{content:"";flex:1;height:7px;background:radial-gradient(circle,#b0905c 1.6px,transparent 2px) right center/7px 7px no-repeat,linear-gradient(90deg,transparent,#c2ab80) left center/calc(100% - 9px) 1px no-repeat}.divider:after{transform:scaleX(-1)}
 h3.script{font-size:40px;font-weight:500;letter-spacing:.02em;line-height:1.25;color:#3a2f1f}
@@ -274,8 +275,8 @@ form input,form select{box-shadow:inset 0 2px 4px rgba(60,45,20,.07)}
  </svg>
 </section>
 
-<section class="sec"><div class="divider">♥</div>
- <p class="msg fade">We are honored to welcome you to the Walima of Tehseen &amp; Mahrukh. As they begin their journey together in faith and love, we thank you for being part of this blessed occasion ♥</p><div class="divider">♥</div></section>
+<section class="sec"><h3 class="script fade">Welcome</h3><div class="divider">♥</div>
+ <p class="msg fade">We are honored to welcome you to the Walima of Tehseen &amp; Mahrukh. As they begin their journey together in faith and love, we thank you for being part of this blessed occasion ♥</p></section>
 
 <section class="sec"><h3 class="script fade">Scratch to Reveal</h3><div class="divider">♥</div>
  <div class="scratch"><div class="under heartshape"><small>Save the date</small><b>December 12, 2026</b><small>Saturday · Walima</small></div><canvas id="sc" class="heartshape" width="500" height="460"></canvas><svg class="rim" viewBox="0 0 250 230"><path d="M125 225 C 30 160 0 110 0 65 C 0 25 30 0 65 0 C 95 0 115 18 125 40 C 135 18 155 0 185 0 C 220 0 250 25 250 65 C 250 110 220 160 125 225 Z" fill="none" stroke="url(#goldg)" stroke-width="7" stroke-linejoin="round"/><path d="M125 218 C 36 156 7 108 7 65 C 7 29 33 7 65 7 C 93 7 112 24 125 48 C 138 24 157 7 185 7 C 217 7 243 29 243 65 C 243 108 214 156 125 218 Z" fill="none" stroke="#fff6dc" stroke-opacity=".7" stroke-width="1"/></svg><svg class="swipe" id="swipe" viewBox="0 0 24 24" fill="#fffaf0" stroke="#33402a" stroke-width="1.1"><path d="M9 11V4.5a1.5 1.5 0 013 0V10l5.2 1.1a2 2 0 011.6 2.2l-.6 5.2A3 3 0 0115.2 21H11a3 3 0 01-2.4-1.2L5.3 15.5a1.4 1.4 0 012-2L9 15z"/></svg></div><p class="hint" id="schint">Rub the heart, or tap the button, to see the date</p>
@@ -310,7 +311,8 @@ form input,form select{box-shadow:inset 0 2px 4px rgba(60,45,20,.07)}
 
 <section class="sec"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><h3 class="script fade">RSVP</h3><div class="divider">♥</div>
  <form id="rsvp"><label>Your Name<input name="name" required placeholder="Type your full name"></label><label>Contact number (optional)<input name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03XX XXXXXXX"></label><label>Will you be attending?<select name="attending"><option>Yes, I will be there</option><option>Sorry, can't make it</option></select></label><label>Number of people<select name="people" required><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label><button class="btn" style="width:100%;justify-content:center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg>SEND RSVP</button></form></section>
-<p class="sec script" style="font-size:32px;padding-top:10px;padding-bottom:80px">Tehseen &amp; Mahrukh</p>
+<section class="sec"><h3 class="script fade">With Love</h3><div class="divider">♥</div>
+ <p class="script" style="font-size:32px;padding-bottom:40px">Tehseen &amp; Mahrukh</p></section>
 </div>
 <script src="vendor/confetti.browser.min.js" defer></script><script src="vendor/vanilla-tilt.min.js" defer></script>
 <script>
